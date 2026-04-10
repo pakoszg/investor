@@ -1,0 +1,281 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg-1: #0b172a;
+  --bg-2: #15213b;
+  --card: rgba(19, 32, 56, 0.75);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #f0f3f8;
+  --muted: #b2bfd3;
+  --accent: #ff8f1f;
+  --accent-2: #35c3a7;
+  --danger: #ff5d6c;
+  --warn: #ffb347;
+  --ok: #43e18d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(53, 195, 167, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(255, 143, 31, 0.2), transparent 40%),
+    linear-gradient(145deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 1.2rem;
+}
+
+.topbar {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.topbar h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.topnav {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-link-active {
+  border-color: var(--accent);
+  background: rgba(255, 143, 31, 0.15);
+}
+
+.content {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.kpi-label {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  margin-top: 0.3rem;
+  font-weight: 700;
+}
+
+.kpi-sub {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.state-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.state-overbought {
+  color: #25080c;
+  background: var(--danger);
+}
+
+.state-oversold {
+  color: #062012;
+  background: var(--ok);
+}
+
+.state-neutral {
+  color: #2b1a00;
+  background: var(--warn);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.section-title h2 {
+  font-size: 1.1rem;
+}
+
+.controls {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.65rem;
+}
+
+button {
+  cursor: pointer;
+  background: rgba(255, 143, 31, 0.2);
+  border-color: rgba(255, 143, 31, 0.65);
+}
+
+button:hover {
+  background: rgba(255, 143, 31, 0.3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  padding: 0.65rem 0.2rem;
+  font-size: 0.88rem;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.metric-row:last-child {
+  border-bottom: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.stock-picker {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  border: 1px solid var(--card-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #111e35;
+  z-index: 30;
+}
+
+.stock-header-card {
+  position: relative;
+  z-index: 20;
+}
+
+.suggestion {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+.suggestion:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 0.8rem;
+  }
+
+  .card {
+    padding: 0.8rem;
+  }
+}
